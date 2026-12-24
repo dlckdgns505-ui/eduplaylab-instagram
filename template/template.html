@@ -1,0 +1,41 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@700;900&display=block" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1080px;height:1080px;overflow:hidden;font-family:'Noto Sans KR',sans-serif;font-weight:700;color:#000;word-break:keep-all}
+section{display:none;position:relative;width:1080px;height:1080px;overflow:hidden}section.on{display:block}
+.lime{background:#d4ff5b}.vio{background:#c7b9ff}
+.grid{background:#f3ffe3 linear-gradient(#dcf3c2 2px,transparent 2px) 0 0/60px 60px}
+.k{font-family:'Black Han Sans',sans-serif;font-weight:400;line-height:1.14}
+.box{position:absolute;background:#fff;border:6px solid #000;border-radius:32px;box-shadow:12px 12px 0 #000;overflow:hidden}
+.box img{width:100%;height:100%;object-fit:cover;display:block}
+.pill{display:inline-block;border:5px solid #000;border-radius:99px;padding:8px 28px;font-size:36px;background:#fff}
+.new{background:#ff90ff}
+.c{position:absolute;left:110px;right:110px;text-align:center}
+.h{position:absolute;left:80px;right:80px;top:72px;font-size:100px}
+.row{left:80px;width:908px;display:flex;align-items:center;gap:34px;padding:0 36px}
+.no{flex:none;width:96px;height:96px;border:6px solid #000;border-radius:50%;font:400 58px/84px 'Black Han Sans';text-align:center}
+.row .a{font:400 54px/1.2 'Black Han Sans'}.row .b{font-size:35px;line-height:1.35;margin-top:4px}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><g id="logo"><path d="M40 60H120C141 60 153 78 155 100C157 121 147 134 134 132C123 130 116 118 108 112H52C44 118 37 130 26 132C13 134 3 121 5 100C7 78 19 60 40 60Z" fill="#2f6bf0" stroke="#000" stroke-width="7" stroke-linejoin="round"/><path d="M34 86H58V96H34ZM41 79H51V103H41Z" fill="#fff"/><g fill="#fff"><circle cx="114" cy="80" r="6"/><circle cx="127" cy="92" r="6"/><circle cx="114" cy="104" r="6"/><circle cx="101" cy="92" r="6"/></g><path d="M52 34V50C52 58 108 58 108 50V34Z"/><path d="M80 8L134 27L80 46L26 27Z" stroke="#000" stroke-width="4" stroke-linejoin="round"/><path d="M80 27L120 34V54M140 12L146 4M146 26L156 22M141 40L151 44" fill="none" stroke="#ffc700" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="120" cy="56" r="6" fill="#ffc700" stroke="#000" stroke-width="3"/></g></svg>
+<section id="s1" class="lime"><div class="c" style="top:56px"><span class="pill new" id="tag"></span> <span class="pill" id="unit"></span></div>
+<div class="c" style="top:150px;height:290px;display:flex;align-items:center;justify-content:center"><h1 class="k" id="name"></h1></div>
+<div class="c" id="hook" style="top:446px;font-size:44px;font-weight:900;white-space:nowrap"></div>
+<div class="box" style="left:140px;top:536px;width:788px;height:480px"><img src="shot.png"></div></section>
+<section id="s2" class="grid"><h2 class="k h">어떤 게임이에요?</h2><div id="f"></div></section>
+<section id="s3" class="vio"><h2 class="k h">이렇게 해요</h2><div id="p"></div></section>
+<section id="s4" class="grid"><h2 class="k h">수업 활용팁</h2><div id="t"></div></section>
+<section id="s5" class="lime"><svg style="position:absolute;left:330px;top:70px" width="420" height="380" viewBox="0 0 160 140"><use href="#logo"/></svg>
+<div class="c" style="top:474px"><h1 class="k" style="font-size:118px">프로필 링크에서<br>바로 시작!</h1></div>
+<div class="c" style="top:796px"><span class="pill" style="font-size:42px;padding:18px 44px;border-radius:32px;box-shadow:10px 10px 0 #000">@eduplaylab.epl 팔로우</span><p style="font-size:35px;margin-top:44px">설치·로그인·광고 없이 무료</p></div></section>
+<script src="data.js"></script><script>
+const $=i=>document.getElementById(i),C=['#ffc700','#ff90ff','#6bebe4'];
+$('tag').textContent=D.isNew?'새로 나왔어요':'이 게임 어때요?';$('unit').textContent=D.unit;$('name').innerHTML=D.name;$('hook').textContent=D.hook;
+const rows=(l,top,h,gap)=>l.map((x,i)=>`<div class="box row" style="top:${top+i*(h+gap)}px;height:${h}px"><div class="no" style="background:${C[i%3]}">${i+1}</div><div><div class="a">${x[0]}</div><div class="b">${x[1]}</div></div></div>`).join('');
+$('f').innerHTML='<div class="box" style="left:80px;top:220px;width:908px;height:296px"><img src="shot.png" style="object-position:'+(D.crop||'50% 50%')+'"></div>'+rows(D.features,548,140,24);
+$('p').innerHTML=rows(D.steps,250,220,38);$('t').innerHTML=rows(D.tips,250,220,38);
+const S=(location.hash.slice(1)||'1');$('s'+S).classList.add('on');
+document.fonts.ready.then(()=>{let z=170;const n=$('name'),b=n.parentElement;do{n.style.fontSize=z+'px';z-=4}while(z>60&&(n.scrollWidth>b.clientWidth||n.offsetHeight>b.clientHeight));
+z=44;const k=$('hook');while(z>26&&k.scrollWidth>k.clientWidth){z-=2;k.style.fontSize=z+'px'}
+document.querySelectorAll('.on .row').forEach(r=>{const w=r.lastElementChild;let a=54,s=35;while(a>34&&(w.offsetHeight>r.clientHeight-20||w.scrollWidth>r.clientWidth-190)){a-=2;s-=1;w.children[0].style.fontSize=a+'px';w.children[1].style.fontSize=s+'px'}})});
+</script></body></html>

@@ -1,0 +1,7 @@
+.env*
+*.token
+__pycache__/
+chr*/
+template/data.js
+template/shot.png
+template/0*.png
